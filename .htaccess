@@ -1,8 +1,22 @@
 Options -MultiViews
-
+DirectoryIndex index.html
 RewriteEngine On
 
-# Let HTML pages be reached without typing the .html extension.
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{DOCUMENT_ROOT}/$1.html -f
-RewriteRule ^(.+?)/?$ /$1.html [L]
+# Keep local archives and repository metadata private.
+RewriteRule ^(?:\.archive|\.git)(?:/|$) - [F,L,NC]
+
+# Only redirect production hosts. OVH can terminate TLS upstream of Apache.
+RewriteCond %{HTTP_HOST} ^www\.loicbelec\.com$ [NC]
+RewriteRule ^ https://loicbelec.com%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^loicbelec\.com$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{ENV:HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^ https://loicbelec.com%{REQUEST_URI} [R=301,L,NE]
+
+# Old CV bookmarks now open the interactive, printable CV.
+RewriteRule ^(?:executive|old-index)(?:\.html)?/?$ /#cv [R=301,NE,L,NC]
+RewriteRule ^assets/(?:BELEC-Loic_CV_(?:FR|EN)_2025|Loic_Belec_Principal_Cloud_Data_Architect)\.pdf$ /#cv [R=301,NE,L,NC]
+RewriteRule ^index/?$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
+RewriteRule ^index\.html$ / [R=301,L,NC]
