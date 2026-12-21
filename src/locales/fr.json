@@ -1,0 +1,201 @@
+{
+  "labels": {
+    "scene": "Diorama 3D de Loïc Bélec",
+    "exp": "Parcours",
+    "cv": "Voir le CV",
+    "print": "Imprimer le CV",
+    "day": "Jour",
+    "night": "Nuit",
+    "auto": "Automatique",
+    "follow": "Suivre le thème du système",
+    "lang": "Langue",
+    "close": "Fermer",
+    "orbit": "Rotation automatique",
+    "pins": "Afficher les repères",
+    "pause": "Suspendre les animations",
+    "resume": "Relancer les animations",
+    "home": "Recentrer la vue",
+    "hint": "Glisser pour tourner · Pincer ou défiler pour zoomer",
+    "notice": "La vue 3D nécessite WebGL 2. Le parcours et le CV restent disponibles dans le menu.",
+    "intro": "De la télémétrie des moteurs de Formule 1 à l’architecture de la plateforme de données de RTE.",
+    "title": "Curriculum vitæ",
+    "education": "Formation",
+    "photo": "Photographie",
+    "open": "Cadrer une photo",
+    "capture": "Enregistrer en PNG",
+    "exit": "Quitter",
+    "framing": "Glisse pour cadrer, zoome pour choisir ton sujet.",
+    "shortAuto": "Auto",
+    "job": "Lead Data Architect · RTE",
+    "beyond": "Formation et photographie",
+    "schools": [
+      [
+        "Université Tongji · Shanghai",
+        "Sept. 2012 – déc. 2013",
+        "MSc en génie industriel et mécanique"
+      ],
+      [
+        "Arts et Métiers ParisTech · Paris",
+        "Sept. 2010 – déc. 2013",
+        "Diplôme d’ingénieur généraliste"
+      ]
+    ],
+    "research": "Pour mon projet de master, j’ai étudié et programmé plusieurs algorithmes d’optimisation sous MATLAB, dont des méthodes inspirées des colonies de fourmis.",
+    "scholarship": "Bourse d’excellence du gouvernement chinois (CSC) · 2012",
+    "email": "E-mail",
+    "pdf": "Télécharger le PDF",
+    "tour": "Visite guidée",
+    "play": "Reprendre",
+    "hold": "Pause",
+    "prev": "Étape précédente",
+    "next": "Étape suivante",
+    "project": "Découvrir Pitgun",
+    "description": "Découvrez le CV de Loïc Bélec, Lead Data Architect chez RTE et fondateur de Pitgun. De la télémétrie en Formule 1 à l’architecture des données du réseau électrique.",
+    "alt": "Diorama de Loïc Bélec avec une monoplace, le stand Alpine, l’atelier Pitgun et les pylônes de RTE.",
+    "story": [
+      "À Paris puis à Shanghai, j’ai étudié comment répartir le travail sur une ligne d’assemblage.",
+      "Chez Renault Sport F1, j’ai analysé la télémétrie des moteurs pour comprendre leur comportement en piste.",
+      "Chez Alpine, j’ai relié les données des essais, du simulateur et de la piste avant de diriger une équipe de six personnes.",
+      "Avec Pitgun, je rejoue une course en changeant une décision, comme le tour d’un arrêt au stand.",
+      "Chez RTE, je conçois une architecture de données commune aux métiers du réseau électrique et au calcul scientifique.",
+      "Retrouvez mes expériences et ma formation dans mon CV, disponible en trois langues."
+    ]
+  },
+  "stops": [
+    {
+      "name": "Renault Sport F1",
+      "sub": "Télémétrie moteur",
+      "place": "La monoplace",
+      "title": "Mesurer la performance",
+      "description": "Comment les données du moteur permettent-elles de comprendre son comportement en piste ?",
+      "roles": [
+        0
+      ]
+    },
+    {
+      "name": "Alpine",
+      "sub": "Plateforme data et cloud",
+      "place": "Le stand",
+      "title": "De la piste à l’entreprise",
+      "description": "À Viry et à Enstone, les données relient les essais en soufflerie, les simulations et la piste. Chez Alpine, j’ai ensuite élargi ce travail à l’ensemble de l’entreprise.",
+      "roles": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Pitgun",
+      "sub": "Simulation et agents IA",
+      "place": "L’atelier",
+      "title": "Rejouer une décision",
+      "description": "Si on change le tour d’un arrêt au stand, que devient la course ? Avec Pitgun, je cherche à comparer des décisions en rejouant les mêmes conditions de départ.",
+      "roles": [
+        3
+      ]
+    },
+    {
+      "name": "RTE",
+      "sub": "Architecture et gouvernance",
+      "place": "Le réseau",
+      "title": "Les données du réseau",
+      "description": "Comment partager des données entre métiers tout en répondant aux besoins du calcul scientifique et de l’IA ? C’est la question qui guide mon travail chez RTE.",
+      "roles": [
+        4
+      ]
+    },
+    {
+      "name": "Voir le CV",
+      "sub": "",
+      "place": "Le phare",
+      "title": "Loïc Bélec",
+      "description": "Lead Data Architect chez RTE · Fondateur de Pitgun",
+      "roles": [
+        4,
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "Formation",
+      "sub": "Double diplôme · Paris et Shanghai",
+      "place": "Le panneau",
+      "title": "De Paris à Shanghai",
+      "description": "À Tongji, j’ai étudié une question d’organisation industrielle. Comment répartir les tâches entre les postes d’une ligne d’assemblage en U pour équilibrer la charge de travail ?",
+      "roles": []
+    },
+    {
+      "name": "Photographie",
+      "sub": "Paysages et voyages",
+      "place": "Le trépied",
+      "title": "Paysages et voyages",
+      "description": "En voyage, j’aime photographier les paysages. En janvier 2013, j’ai exposé place Saint-Sulpice à Paris dans le cadre du Prix de la Photographie des Maisons du Voyage 2012.",
+      "roles": []
+    }
+  ],
+  "roles": [
+    {
+      "date": "Fév. 2014 – déc. 2017",
+      "title": "Data Engineer",
+      "company": "Renault Sport F1 · Viry-Châtillon",
+      "body": "J’ai développé les chaînes de traitement de la télémétrie, les outils d’analyse après les essais et les modèles d’évaluation des performances du groupe propulseur.",
+      "tags": [
+        "Python",
+        "MATLAB et Simulink",
+        "Java",
+        "C"
+      ]
+    },
+    {
+      "date": "Janv. 2018 – août 2022",
+      "title": "High-Performance Data Platform Architect",
+      "company": "Alpine Formula One Team · Viry et Enstone",
+      "body": "J’ai conçu et fait évoluer la plateforme de données commune aux équipes moteur, châssis, soufflerie et simulateur. Au bord de la piste, un tableau de bord permettait de suivre les mesures en direct pour éclairer les décisions.",
+      "tags": [
+        "Séries temporelles",
+        "kdb+",
+        "Kafka",
+        "Azure",
+        "Terraform"
+      ]
+    },
+    {
+      "date": "Sept. 2022 – août 2026",
+      "title": "Principal Cloud & Data Architect · Head of Data Platform",
+      "company": "Alpine · Viry-Châtillon",
+      "body": "J’ai dirigé une équipe de six personnes et défini la stratégie cloud hybride et data d’Alpine. Mon périmètre couvrait les applications de l’entreprise, la télémétrie F1, le calcul haute performance et les choix d’investissement. La plateforme traitait 134 flux de données par jour et intégrait 11 systèmes critiques.",
+      "tags": [
+        "Azure Databricks",
+        "HPC",
+        "Gouvernance",
+        "FinOps",
+        "Management"
+      ]
+    },
+    {
+      "date": "Depuis oct. 2025",
+      "title": "Founder & Engineer",
+      "company": "Pitgun · Laboratoire indépendant · Paris",
+      "body": "Je développe un moteur de simulation déterministe conçu pour plusieurs domaines. La course automobile est son premier terrain d’application. J’explore la façon dont des agents IA peuvent interagir avec des modèles physiques et aider à prendre des décisions.",
+      "tags": [
+        "Rust",
+        "WebAssembly",
+        "Calcul distribué",
+        "Optimisation"
+      ]
+    },
+    {
+      "date": "Depuis sept. 2026",
+      "title": "Lead Data Architect",
+      "company": "Réseau de Transport d’Électricité · Puteaux",
+      "body": "Je définis l’architecture et les orientations techniques de la plateforme de données de RTE. Je conçois des produits de données, des modèles par domaine métier et des règles de gouvernance pour les usages analytiques, l’IA et le calcul scientifique.",
+      "tags": [
+        "Architecture data",
+        "Gouvernance",
+        "Azure Databricks",
+        "Calcul scientifique"
+      ]
+    }
+  ]
+}

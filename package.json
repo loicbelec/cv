@@ -1,0 +1,12 @@
+{
+  "name": "loicbelec-cv",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/pdf.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0",
+    "pdf-lib": "1.17.1"
+  }
+}

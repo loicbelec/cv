@@ -1,0 +1,201 @@
+{
+  "labels": {
+    "scene": "Loïc Bélec’s 3D diorama",
+    "exp": "Experience",
+    "cv": "View CV",
+    "print": "Print CV",
+    "day": "Day",
+    "night": "Night",
+    "auto": "Automatic",
+    "follow": "Use system theme",
+    "lang": "Language",
+    "close": "Close",
+    "orbit": "Auto-rotate",
+    "pins": "Show markers",
+    "pause": "Pause animations",
+    "resume": "Resume animations",
+    "home": "Reset view",
+    "hint": "Drag to rotate · Pinch or scroll to zoom",
+    "notice": "The 3D view requires WebGL 2. Experience and CV are available from the menu.",
+    "intro": "From Formula 1 engine telemetry to the architecture of RTE’s data platform.",
+    "title": "Curriculum vitae",
+    "education": "Education",
+    "photo": "Photography",
+    "open": "Frame a shot",
+    "capture": "Save as PNG",
+    "exit": "Exit",
+    "framing": "Drag to frame your shot and zoom in on a subject.",
+    "shortAuto": "Auto",
+    "job": "Lead Data Architect · RTE",
+    "beyond": "Education and photography",
+    "schools": [
+      [
+        "Tongji University · Shanghai",
+        "Sep 2012 – Dec 2013",
+        "MSc in Industrial and Mechanical Engineering"
+      ],
+      [
+        "Arts et Métiers ParisTech · Paris",
+        "Sep 2010 – Dec 2013",
+        "Master’s degree in General Engineering"
+      ]
+    ],
+    "research": "For my master’s project, I studied and implemented optimisation algorithms in MATLAB, including methods inspired by ant colonies.",
+    "scholarship": "Chinese Government Excellence Scholarship (CSC) · 2012",
+    "email": "Email",
+    "pdf": "Download PDF",
+    "tour": "Guided tour",
+    "play": "Resume",
+    "hold": "Pause",
+    "prev": "Previous stop",
+    "next": "Next stop",
+    "project": "Explore Pitgun",
+    "description": "Loïc Bélec, Lead Data Architect at RTE and founder of Pitgun. Explore my work in Formula 1 telemetry, cloud platforms, simulation and the electricity grid.",
+    "alt": "Loïc Bélec’s diorama with a race car, the Alpine garage, the Pitgun workshop and RTE power lines.",
+    "story": [
+      "In Paris and Shanghai, I studied how to balance workloads across an assembly line.",
+      "At Renault Sport F1, I analysed engine telemetry to understand power unit behaviour on track.",
+      "At Alpine, I connected test, simulator and track data, then led a team of six.",
+      "With Pitgun, I replay a race after changing one decision, such as the timing of a pit stop.",
+      "At RTE, I design a data architecture that supports both grid operations and scientific computing.",
+      "My CV covers my experience and education. It’s available in three languages."
+    ]
+  },
+  "stops": [
+    {
+      "name": "Renault Sport F1",
+      "sub": "Engine telemetry",
+      "place": "The car",
+      "title": "Measuring performance",
+      "description": "What can telemetry tell us about how a power unit behaves on track?",
+      "roles": [
+        0
+      ]
+    },
+    {
+      "name": "Alpine",
+      "sub": "Cloud and data platform",
+      "place": "The garage",
+      "title": "From trackside to enterprise",
+      "description": "At Viry and Enstone, the data platform connected wind tunnel tests, simulations and track runs. I later expanded this work across Alpine.",
+      "roles": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Pitgun",
+      "sub": "Simulation and AI agents",
+      "place": "The workshop",
+      "title": "Replaying a decision",
+      "description": "What changes if we pit one lap earlier? With Pitgun, I can compare decisions by replaying the same starting conditions.",
+      "roles": [
+        3
+      ]
+    },
+    {
+      "name": "RTE",
+      "sub": "Architecture and governance",
+      "place": "The grid",
+      "title": "Data for the power grid",
+      "description": "How can teams share data while meeting the needs of scientific computing and AI? That question guides my work at RTE.",
+      "roles": [
+        4
+      ]
+    },
+    {
+      "name": "View CV",
+      "sub": "",
+      "place": "The lighthouse",
+      "title": "Loïc Bélec",
+      "description": "Lead Data Architect at RTE · Founder of Pitgun",
+      "roles": [
+        4,
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "Education",
+      "sub": "Dual degree · Paris and Shanghai",
+      "place": "The signpost",
+      "title": "From Paris to Shanghai",
+      "description": "My research at Tongji started with a question about the factory floor. How can tasks be distributed evenly across workstations on a U-shaped assembly line?",
+      "roles": []
+    },
+    {
+      "name": "Photography",
+      "sub": "Landscapes and travel",
+      "place": "The tripod",
+      "title": "Landscapes and travel",
+      "description": "I love photographing landscapes when I travel. In January 2013, I exhibited my work at Place Saint-Sulpice in Paris as part of the 2012 Maisons du Voyage photography prize.",
+      "roles": []
+    }
+  ],
+  "roles": [
+    {
+      "date": "Feb 2014 – Dec 2017",
+      "title": "Data Engineer",
+      "company": "Renault Sport F1 · Viry-Châtillon",
+      "body": "I built telemetry pipelines, post-processing tools and analytical models to assess Formula 1 power unit performance.",
+      "tags": [
+        "Python",
+        "MATLAB and Simulink",
+        "Java",
+        "C"
+      ]
+    },
+    {
+      "date": "Jan 2018 – Aug 2022",
+      "title": "High-Performance Data Platform Architect",
+      "company": "Alpine Formula One Team · Viry and Enstone",
+      "body": "I designed and scaled a shared data platform for the power unit, chassis, wind tunnel and simulator teams. At the track, a live dashboard helped engineers make decisions as data came in.",
+      "tags": [
+        "Time series",
+        "kdb+",
+        "Kafka",
+        "Azure",
+        "Terraform"
+      ]
+    },
+    {
+      "date": "Sep 2022 – Aug 2026",
+      "title": "Principal Cloud & Data Architect · Head of Data Platform",
+      "company": "Alpine · Viry-Châtillon",
+      "body": "I led a team of six and defined Alpine’s hybrid cloud and data strategy. My responsibilities spanned enterprise applications, Formula 1 telemetry, high-performance computing and technology investment decisions. The platform ran 134 daily data pipelines and integrated 11 critical systems.",
+      "tags": [
+        "Azure Databricks",
+        "HPC",
+        "Governance",
+        "FinOps",
+        "Team leadership"
+      ]
+    },
+    {
+      "date": "Since Oct 2025",
+      "title": "Founder & Engineer",
+      "company": "Pitgun · Independent engineering lab · Paris",
+      "body": "I’m building a general-purpose deterministic simulation framework. Racing is its first application. I’m exploring how AI agents can interact with physical models and help engineers make decisions.",
+      "tags": [
+        "Rust",
+        "WebAssembly",
+        "Distributed computing",
+        "Optimisation"
+      ]
+    },
+    {
+      "date": "Since Sep 2026",
+      "title": "Lead Data Architect",
+      "company": "Réseau de Transport d’Électricité · Puteaux",
+      "body": "I set the architecture and technical direction of RTE’s data platform. I design data products, domain models and governance frameworks for analytics, AI and scientific computing.",
+      "tags": [
+        "Data architecture",
+        "Governance",
+        "Azure Databricks",
+        "Scientific computing"
+      ]
+    }
+  ]
+}

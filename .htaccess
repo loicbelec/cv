@@ -20,3 +20,7 @@ RewriteRule ^assets/(?:BELEC-Loic_CV_(?:FR|EN)_2025|Loic_Belec_Principal_Cloud_D
 RewriteRule ^index/?$ / [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
 RewriteRule ^index\.html$ / [R=301,L,NC]
+
+# Keep the language entry points canonical without intercepting DirectoryIndex.
+RewriteCond %{THE_REQUEST} \s/+[a-z]{2}/index\.html[?\s] [NC]
+RewriteRule ^(fr|en|zh)/index\.html$ /$1/ [R=301,L]
