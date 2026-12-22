@@ -18,7 +18,10 @@ const mime = {
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, "http://localhost").pathname.replace(/\/$/, "/index.html")
   const type = mime[extname(path)]
-  if (type && /^\/(?:(?:fr|en|zh)\/index\.html|index\.html|(?:src|assets)\/[a-zA-Z0-9_\/.-]+)$/.test(path)) {
+  if (
+    type &&
+    /^\/(?:(?:fr|en|zh)\/index\.html|index\.html|(?:src|assets)\/[a-zA-Z0-9_\/.-]+)$/.test(path)
+  ) {
     try {
       const bytes = await readFile("." + path)
       res.writeHead(200, { "Content-Type": type }).end(bytes)
@@ -28,7 +31,7 @@ const server = createServer(async (req, res) => {
   res.writeHead(404).end()
 })
 if (!process.env.SITE_URL) {
-  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve))
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
   server.unref()
 }
 const base = new URL(process.env.SITE_URL || "http://127.0.0.1:" + server.address().port + "/")
@@ -47,18 +50,125 @@ async function page(options = {}) {
   p.on("response", (r) => {
     if (r.status() >= 400) errors.push([r.url(), r.status()])
   })
+  // Check actual Web Audio playback without relying on an audio output device.
+  await p.addInitScript(() => {
+    window.playedSounds = []
+    const start = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      const result = start.apply(this, args)
+      if (!this.loop && this.buffer?.getChannelData(0).some((sample) => Math.abs(sample) > 0.01))
+        window.playedSounds.push(this.buffer.duration)
+      return result
+    }
+  })
   return p
 }
 try {
+  // Simulate a cached UI that still created a pin for every entry, including Guilers.
+  const stale = await page()
+  await stale.route("**/src/components/site.js*", async (route) => {
+    const response = await route.fetch()
+    const body =
+      (await response.text()) +
+      `
+      ;(() => {
+        const scene = document.querySelector("#scene")
+        for (const pin of scene.querySelectorAll(".pin")) delete pin.dataset.anchor
+        scene.append(scene.querySelector(".pin").cloneNode(true))
+      })()
+    `
+    await route.fulfill({ response, body })
+  })
+  await stale.goto(url())
+  await stale.waitForSelector(".pin:visible")
+  assert.equal(await stale.locator(".pin").count(), 8)
+  assert.equal(await stale.locator(".pin:visible").count(), 7)
+  // Pins can be visible even if the first WebGL frame failed. Sample only the scene.
+  const frame = await stale.screenshot({
+    style: ".wrap {background:white!important} .wrap > :not(canvas) {visibility:hidden!important}",
+  })
+  const colors = await stale.evaluate(async (png) => {
+    const image = new Image()
+    image.src = "data:image/png;base64," + png
+    await image.decode()
+    const ctx = new OffscreenCanvas(80, 50).getContext("2d")
+    ctx.drawImage(image, 0, 0, 80, 50)
+    return new Set(new Uint32Array(ctx.getImageData(0, 0, 80, 50).data.buffer)).size
+  }, frame.toString("base64"))
+  assert(colors > 300, "Le diorama devrait être visible derrière les repères")
+  await stale.close()
+  console.log("OK — rendu 3D avec un repère sans position")
+
   const p = await page()
+  // Meter the ambience at its output, independently of the foreground sounds.
+  await p.addInitScript(() => {
+    const connect = GainNode.prototype.connect
+    GainNode.prototype.connect = function (target, ...args) {
+      if (target === this.context.destination) {
+        const meter = this.context.createAnalyser()
+        connect.call(this, meter)
+        const samples = new Float32Array(meter.fftSize)
+        window.ambientLevel = () => {
+          meter.getFloatTimeDomainData(samples)
+          return Math.max(...samples)
+        }
+      }
+      return connect.call(this, target, ...args)
+    }
+  })
   await p.goto(url())
   const pins = p.locator(".pin")
   await p.waitForSelector(".pin:visible")
   assert.equal(await p.locator(".pin:visible").count(), 7)
+  assert.equal(await p.getAttribute("nav a.solid", "href"), "#cv")
+  assert.equal(await p.locator("main section").count(), 5)
+  assert.equal(await p.locator("main .cv-languages a").count(), 3)
+  const ambience = p.getByRole("button", { name: "Ambiance sonore" })
+  assert.equal(await ambience.getAttribute("aria-pressed"), "false")
+  assert(await p.evaluate(() => !window.ambientLevel))
+  await ambience.press("Enter")
+  await p.waitForFunction(() => window.ambientLevel?.() > 0.005)
+  assert.equal(await ambience.getAttribute("aria-pressed"), "true")
+  await ambience.click()
+  await p.waitForFunction(() => window.ambientLevel() === 0)
+  assert.equal(await ambience.getAttribute("aria-pressed"), "false")
+  console.log("OK — ambiance sonore sur demande et retour au silence")
+  // Switch directly between subjects, including clicks before the next rendered frame.
+  for (const [x, y, name] of [
+    [484, 268, "farm"],
+    [336, 353, "garden"],
+    [326, 568, "beach"],
+  ]) {
+    await p.mouse.click(x, y)
+    await p.waitForSelector("#finder:visible")
+    assert.equal(await p.getAttribute('#views [aria-pressed="true"]', "data-view"), name)
+    if (name === "garden") {
+      assert.equal(await p.evaluate(() => window.playedSounds.length), 0)
+      await p.mouse.move(652, 357)
+      await p.mouse.down()
+      await p.mouse.move(550, 369, { steps: 4 })
+      await p.mouse.up()
+      await p.waitForFunction(() => window.playedSounds.length === 1)
+      assert(await p.isVisible("#pet"))
+      assert.equal(await p.getAttribute('[data-view="garden"]', "aria-pressed"), "true")
+    }
+    await p.click("#exit")
+  }
+  await p.waitForFunction(() => document.querySelectorAll(".pin:not([hidden])").length === 7)
   const close = async () => {
     await p.keyboard.press("Escape")
     await p.waitForFunction(() => !document.querySelector("dialog").open && !location.hash)
   }
+  await p.mouse.click(563, 267)
+  await p.waitForFunction(() => window.playedSounds.length === 2)
+  assert.match(await p.innerText("#framing"), /quatorze/)
+  await p.click("#exit")
+  await p.mouse.click(736, 241)
+  await p.waitForURL(/#guilers$/)
+  await close()
+  await p.mouse.click(432, 534)
+  await p.waitForURL(/#photo$/)
+  await close()
   const slugs = ["renault", "alpine", "pitgun", "rte", "cv", "formation", "photo"]
   for (const [i, slug] of slugs.entries()) {
     await pins.nth(i).click()
@@ -67,13 +177,40 @@ try {
     await close()
   }
   await p.click(".exp")
-  assert.equal(await p.locator(".item").count(), 6)
+  assert.equal(await p.locator(".item").count(), 7)
   await p.locator(".item").nth(2).click()
   assert.equal(await p.getAttribute("dialog .project a", "href"), "https://pitgun.com/")
   await p.click(".tools .solid")
   assert.equal(new URL(p.url()).hash, "#rte")
   await p.goBack()
   await p.waitForSelector("dialog[open]", { state: "hidden" })
+  // The memoir is not an eighth pin. The objects are also operable by keyboard.
+  await p.goto(url("fr/", "#guilers"))
+  await p.waitForSelector("dialog[open]")
+  assert.equal(await p.locator("dialog section").count(), 3)
+  assert.match(await p.innerText("article"), /GAEC/)
+  assert.match(await p.innerText("article"), /Michael Schumacher/)
+  await p.click('[data-memory="farm"]')
+  assert.equal(await p.evaluate(() => window.playedSounds.length), 0)
+  await p.mouse.click(409, 346)
+  await p.waitForFunction(() => window.playedSounds.length === 1)
+  assert.match(await p.innerText("#framing"), /quatorze/)
+  await p.mouse.click(769, 402)
+  await p.waitForFunction(() => window.playedSounds.length === 2)
+  assert.match(await p.innerText("#framing"), /veaux/)
+  await p.click('[data-action="roots"]')
+  await p.click('[data-memory="modem"]')
+  await p.waitForFunction(() => window.playedSounds.length === 3)
+  assert.match(await p.innerText("#framing"), /PHP/)
+  await p.mouse.click(796, 323)
+  await p.waitForFunction(() => window.playedSounds.length === 4)
+  assert.match(await p.innerText("#framing"), /Schumacher/)
+  await p.click("#exit")
+  await p.mouse.click(356, 286)
+  await p.waitForSelector('[data-view="house"][aria-pressed="true"]')
+  await p.click("#exit")
+  await p.goto(url())
+  await p.waitForSelector(".pin:visible")
   await p.click("#pins")
   await p.waitForSelector(".pin:visible", { state: "detached" })
   await p.click("#pins")
@@ -90,6 +227,18 @@ try {
   await p.click(".exp")
   await p.locator(".item").last().click()
   await p.click(".shoot")
+  for (const name of ["garage", "farm", "garden", "beach"]) {
+    const view = p.locator(`#views [data-view="${name}"]`)
+    await view.click()
+    assert.equal(await view.getAttribute("aria-pressed"), "true")
+    assert((await p.innerText("#framing.caption")).length > 10)
+    if (name === "garden") {
+      await p.focus("#pet")
+      await p.keyboard.press("Enter")
+      await p.waitForFunction(() => window.playedSounds.length === 1)
+    }
+    assert.equal(await p.locator('#views [aria-pressed="true"]').count(), 1)
+  }
   const [png] = await Promise.all([p.waitForEvent("download"), p.click("#save")])
   const photo = await readFile(await png.path())
   assert.equal(photo.toString("ascii", 1, 4), "PNG")
@@ -123,6 +272,11 @@ try {
     assert.equal((await PDFDocument.load(await p.pdf({ preferCSSPageSize: true }))).getPageCount(), 1)
     await close()
   }
+  await p.click("nav a.solid")
+  await p.click('.cv-languages a[lang="en"]')
+  await p.waitForURL(url("en/", "#cv"))
+  await p.waitForSelector("dialog[open]")
+  assert.equal(await p.locator("dialog section:visible").count(), 5)
   await p.close()
   console.log("OK — repères, navigation, photo, visite, langues, téléchargement et impression")
   const m = await page({
@@ -138,6 +292,37 @@ try {
   assert(sheet.y > 250)
   await m.tap(".close")
   await m.waitForFunction(() => !site.camera.busy)
+  await m.locator(".pin").nth(6).tap()
+  await m.tap(".shoot")
+  await m.tap('[data-view="garden"]')
+  await m.tap("#ambience")
+  assert.equal(await m.getAttribute("#ambience", "aria-pressed"), "true")
+  assert.match(await m.innerText("#framing.caption"), /Bichon/)
+  await m.touchscreen.tap(192, 394)
+  await m.waitForFunction(() => window.playedSounds.length === 1)
+  assert(await m.isVisible("#pet"))
+  for (const [width, height] of [
+    [320, 640],
+    [812, 375],
+  ]) {
+    await m.setViewportSize({ width, height })
+    const views = await m.locator("#views").boundingBox()
+    const shutter = await m.locator("#shutter").boundingBox()
+    assert(views.x >= 0 && views.x + views.width <= width)
+    assert(views.y + views.height <= shutter.y || views.x + views.width <= shutter.x)
+    assert.equal(await m.getAttribute('[data-view="garden"]', "aria-pressed"), "true")
+  }
+  await m.tap('[data-view="farm"]')
+  await m.tap("#ambience")
+  assert.equal(await m.getAttribute("#ambience", "aria-pressed"), "false")
+  await m.tap('[data-action="tractor"]')
+  await m.waitForFunction(() => window.playedSounds.length === 2)
+  await m.tap('[data-action="roots"]')
+  await m.tap('[data-memory="tv"]')
+  await m.waitForFunction(() => window.playedSounds.length === 3)
+  assert.match(await m.innerText("#framing"), /Schumacher/)
+  await m.tap("#exit")
+  await m.setViewportSize({ width: 375, height: 812 })
   await m.tap("#tour-start")
   await m.tap("#tour-pause")
   await m.tap("#tour-next")
@@ -173,15 +358,41 @@ try {
   assert.equal(await f.getAttribute("html", "lang"), "zh-Hans")
   await f.click(".tools button:first-child")
   assert.equal(await f.locator("dialog section").count(), 5)
+  await f.goto(url("zh/", "#guilers"))
+  await f.waitForSelector("dialog[open]")
+  assert.equal(await f.locator("dialog section").count(), 3)
+  assert.equal(await f.locator("[data-memory]").count(), 0)
+  assert.match(await f.innerText("article"), /舒马赫/)
   await f.close()
   const n = await page({ javaScriptEnabled: false, viewport: { width: 360, height: 740 } })
-  for (const code of ["fr", "en", "zh"]) {
-    await n.goto(url(code + "/"))
+  const origin = "https://loicbelec.com/"
+  const variants = {
+    "x-default": origin,
+    fr: origin + "fr/",
+    en: origin + "en/",
+    "zh-Hans": origin + "zh/",
+  }
+  for (const [lang, canonical] of Object.entries(variants)) {
+    await n.goto(url(new URL(canonical).pathname))
     assert.equal(await n.locator("main section:visible").count(), 5)
-    assert.equal(await n.locator("link[hreflang]").count(), 4)
+    const alternatives = await n
+      .locator("link[hreflang]")
+      .evaluateAll((links) => Object.fromEntries(links.map((link) => [link.hreflang, link.href])))
+    assert.deepEqual(alternatives, variants)
+    assert.equal(await n.getAttribute("link[rel=canonical]", "href"), canonical)
+    assert.equal(await n.getAttribute('meta[property="og:url"]', "content"), canonical)
+    const profile = JSON.parse(await n.textContent('script[type="application/ld+json"]'))
+    assert.equal(profile["@type"], "ProfilePage")
+    assert.equal(profile.url, canonical)
+    assert.equal(profile.inLanguage, lang === "x-default" ? "fr" : lang)
+    assert.equal(profile.name, await n.title())
+    assert.equal(profile.mainEntity["@type"], "Person")
+    assert.equal(profile.mainEntity["@id"], origin + "#loic-belec")
+    assert.equal(profile.mainEntity.name, await n.innerText("main h1"))
+    assert.equal(profile.mainEntity.alumniOf.length, await n.locator("main .school").count())
     assert.equal(
-      await n.getAttribute("link[rel=canonical]", "href"),
-      "https://loicbelec.com/" + code + "/",
+      profile.primaryImageOfPage.contentUrl,
+      await n.getAttribute('meta[property="og:image"]', "content"),
     )
     assert(!(await n.isVisible("canvas")))
   }

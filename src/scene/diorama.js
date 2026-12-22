@@ -221,17 +221,18 @@ if (!document.body.classList.contains("no-3d")) {
     function glow(i, t, e, n, s, r = 16758860) {
       let o = new bo(new nr({ map: Oc, color: r, transparent: !0, depthWrite: !1, blending: Js }))
       ;(o.position.set(t, e, n), o.scale.set(s, s, 1), i.add(o), Zu.push(o))
+      return o
     }
     function lamp(i, t, e, n, s, r, o) {
       let a = new Bo(s, 0, o, 1.6)
       return (a.position.set(t, e, n), i.add(a), Ju.push([a, r]), a)
     }
-    box(island, 0, -1.45, 0, 20, 0.46, 11.4, "#735855", 0.15)
-    box(island, 0, -1.18, 0, 19.96, 0.24, 11.36, "#b48366", 0.07)
-    box(island, 0, -0.72, -1.1, 19.94, 0.93, 9.15, "#b98969", 0.12)
-    box(island, 0, -0.35, -1.1, 19.98, 0.34, 9.18, "#927254", 0.07)
-    box(island, 0, -0.15, -1.1, 20, 0.28, 9.2, "#9faf52", 0.09)
-    Wi(scene, 0, -1.95, 0, 29, 17).material = new BasicMaterial({
+    box(island, 0, -1.45, -2.3, 20, 0.46, 16, "#735855", 0.15)
+    box(island, 0, -1.18, -2.3, 19.96, 0.24, 15.96, "#b48366", 0.07)
+    box(island, 0, -0.72, -3.4, 19.94, 0.93, 13.75, "#b98969", 0.12)
+    box(island, 0, -0.35, -3.4, 19.98, 0.34, 13.78, "#927254", 0.07)
+    box(island, 0, -0.15, -3.4, 20, 0.28, 13.8, "#9faf52", 0.09)
+    Wi(scene, 0, -1.95, -2.3, 29, 22).material = new BasicMaterial({
       map: Oc,
       transparent: !0,
       depthWrite: !1,
@@ -242,8 +243,8 @@ if (!document.body.classList.contains("no-3d")) {
       let t = randomBetween(-9.9, 9.9),
         e = randomBetween(-1, -0.43)
       i % 2
-        ? rock(island, t, e, -5.67, 0.17, 0.07, 0.05, choose(Mn))
-        : rock(island, choose([-9.96, 9.96]), e, randomBetween(-5.4, 3.2), 0.045, 0.07, 0.14, choose(Mn))
+        ? rock(island, t, e, -10.27, 0.17, 0.07, 0.05, choose(Mn))
+        : rock(island, choose([-9.96, 9.96]), e, randomBetween(-10, 3.2), 0.045, 0.07, 0.14, choose(Mn))
     }
     function Cc(i, t, e, n, s, r) {
       let o = (a, l) => [a + sin(Ar(a)) * l, s, Ds(a) + l * cos(Ar(a))]
@@ -390,9 +391,10 @@ if (!document.body.classList.contains("no-3d")) {
         n = randomBetween(0.24, 0.72),
         s = rock(island, t, -0.38, e, n, n * randomBetween(0.72, 1.4), n * 0.88, choose(Mn))
       s.rotation.z = randomBetween(-0.65, 0.65)
+      if (t > -8.72 && t < -3.01) s.removeFromParent()
     }
-    for (let i = 0; i < 78; i++)
-      rock(
+    for (let i = 0; i < 78; i++) {
+      const stone = rock(
         island,
         randomBetween(-9.8, 9.8),
         -0.73,
@@ -402,6 +404,8 @@ if (!document.body.classList.contains("no-3d")) {
         0.24,
         choose(Mn),
       )
+      if (stone.position.x > -8.72 && stone.position.x < -3.01) stone.removeFromParent()
+    }
     box(island, 0, -0.985, 4.55, 19.95, 0.47, 2.28, "#167d87", 0.04)
     var Sr = new PlaneGeometry(19.94, 2.42, 112, 18)
     Sr.rotateX(-PI / 2)
@@ -423,6 +427,7 @@ if (!document.body.classList.contains("no-3d")) {
     for (let i = 0; i < 180; i++) {
       let t = randomBetween(-9.72, 9.72),
         e = randomBetween(4.03, 4.82)
+      if (t > -8.69 && t < -3.04) e = beachShore(t) + randomBetween(0.01, 0.17)
       rock(yr, t, 0, e, randomBetween(0.08, 0.34), 0.045, randomBetween(0.04, 0.096), "#e9fff6")
     }
     var Vi = ve(scene, 6.45, -0.69, 5.02)
@@ -433,19 +438,29 @@ if (!document.body.classList.contains("no-3d")) {
     glow(Vi, 0, 0.6, 0, 0.85, 16726806)
     function house(i, t, e, n, s) {
       let r = ve(i, t, e, n)
-      ;(r.scale.setScalar(s), box(r, 0, 0.94, 0, 3, 1.88, 3, "#d7b795", 0.035))
+      r.scale.setScalar(s)
       let o = new Cn()
       ;(o.moveTo(-1.5, 0),
         o.lineTo(0, 1.3),
         o.lineTo(1.5, 0),
         addMesh(r, new Di(o, { depth: 3, bevelEnabled: !1 }), "#dfc7a3", 0, 1.87, -1.5))
       for (let a of [-1, 1]) {
-        box(r, a * 0.84, 2.49, 0, 2.27, 0.13, 3.46, Lc, 0.03).rotation.z = -a * 0.714
+        box(r, a * 0.84, 2.49, 0, 2.27, 0.13, 3.46, i === workshop ? "#2f4858" : Lc, 0.03).rotation.z =
+          -a * 0.714
         for (let l = 1; l < 9; l++)
           box(r, a * (0.19 * l), 3.307 - 0.164 * l, 0, 0.12, 0.042, 3.45, "#46536a").rotation.z =
             -a * 0.714
         for (let l of [-1, 1])
-          box(r, a * 0.83, 2.49, l * 1.74, 2.32, 0.12, 0.09, "#213346").rotation.z = -a * 0.714
+          box(
+            r,
+            a * 0.83,
+            2.49,
+            l * 1.74,
+            2.32,
+            0.12,
+            0.09,
+            i === workshop ? "#c44d29" : "#213346",
+          ).rotation.z = -a * 0.714
         for (let l of [-1, 1])
           (box(r, a * 1.502, 1, l * 0.82, 0.08, 0.97, 0.67, Ps),
             box(r, a * 1.55, 1, l * 0.82, 0.03, 0.83, 0.55, ki),
@@ -456,19 +471,18 @@ if (!document.body.classList.contains("no-3d")) {
         box(r, -0.76, 2.94, -0.88, 0.41, 1.2, 0.44, "#be9375"),
         box(r, -0.76, 3.56, -0.88, 0.48, 0.12, 0.5, "#d4b394"))
       for (let a of [-1, 1]) {
+        if (a === 1) continue
         ;(box(r, 0, 0.84, a * 1.52, 2.49, 1.7, 0.09, Ps),
           box(r, 0, 0.83, a * 1.576, 2.31, 1.55, 0.035, ki))
         for (let l = -2; l <= 2; l++) box(r, l * 0.46, 0.84, a * 1.61, 0.046, 1.6, 0.042, oe)
         for (let l of [0.77, 1.38]) box(r, 0, l, a * 1.61, 2.34, 0.04, 0.05, oe)
       }
-      ;(i === workshop && box(r, 0, 2.03, 1.54, 1.65, 0.4, 0.08, oe, 0.025),
-        i === workshop && qu(r, 0, 2.035, 1.587, 1.45, 0.23, "P I T G U N"))
       for (let a = 0; a < 56; a++) {
         let l = randomBetween(-1.43, 1.43),
           c = randomBetween(0.13, 2.45)
         ;(abs(l) < 1.25 && c < 1.75) ||
           c > 3 - abs(l) * 0.9 ||
-          box(r, l, c, 1.508, 0.17, 0.09, 0.025, choose(Mn))
+          box(r, l, c, i === workshop || c > 1.93 ? 1.508 : -1.508, 0.17, 0.09, 0.025, choose(Mn))
       }
       if (i === workshop)
         for (let a of [-1, 1])
@@ -481,13 +495,13 @@ if (!document.body.classList.contains("no-3d")) {
           }
       return (Wi(r, 0, 0.003, 0, 6, 5), r)
     }
-    house(workshop, 2.18, 0, -1.59, 1)
+    const pitgunRoom = house(workshop, 2.18, 0, -1.59, 1)
     for (let i = 0; i < 7; i++)
       box(workshop, 2.24 + randomBetween(-0.08, 0.08), 0.018, 0.06 + i * 0.1, 1, 0.04, 0.091, "#d8b99a")
     lamp(workshop, 2.18, 1.25, 0.28, 16751667, 3.7, 3.6)
-    glow(workshop, 2.18, 0.87, 0.11, 3.55)
-    var _x = house(lighthouse, -6.98, 2.19, -3.88, 0.56)
-    _x.rotation.y = 0.32
+    for (const side of [-1, 1]) glow(workshop, 2.18 + side * 0.74, 1.33, -0.31, 0.91)
+    const childhoodHouse = house(lighthouse, -6.98, 2.19, -3.88, 0.56)
+    childhoodHouse.rotation.y = 0.32
     var Ue = ve(lighthouse, -8.38, 2.18, -0.21)
     Wi(Ue, 0, 0.02, 0, 3.5, 3.6)
     cylinder(Ue, 0, 0.16, 0, 0.99, 0.92, 0.33, "#bcad9c", 24)
@@ -672,10 +686,16 @@ if (!document.body.classList.contains("no-3d")) {
           rock(s, o - 0.13, l + 0.29, a, 0.59, 0.28, 0.54, choose(_r), 1))
       }
     }
-    ia(-5.31, 0, -2.53, 1.17)
+    ia(-5.12, 0, -2.17, 0.87)
     ia(-9.38, 2.2, -4.6, 0.54)
-    ia(1.06, 0, -4.65, 0.87)
-    ia(-2.31, 0, -4.74, 0.88)
+    ia(5.26, 0, -6.38, 0.75)
+    ia(5.21, 0, -5.48, 0.65)
+    // Sheltered pasture, between two small stands of trees.
+    ia(-8.48, 0, -8.47, 1.11)
+    ia(-6.47, 0, -8.65, 0.84)
+    ia(5.55, 0, -8.91, 1.16)
+    ia(7.01, 0, -7.38, 0.9)
+    ia(8.53, 0, -8.85, 0.81)
     function plant(i, t, e, n, s) {
       rock(island, i, t + 0.23 * n, e, 0.45 * n, 0.38 * n, 0.44 * n, choose(_r), 1)
       for (let r = 0; r < 13; r++) {
@@ -916,13 +936,22 @@ if (!document.body.classList.contains("no-3d")) {
       }
     }
     Wi(br, 0, 0.009, 0, 1, 0.65)
-    var cn = ve(landmarks[6], 4.63, 0, -0.12)
-    cn.rotation.y = -0.33
+    const photoX = -3.98,
+      photoZ = 4.11
+    const cameraScale = 0.79
+    var cn = ve(landmarks[6], photoX, sandHeight(photoX, photoZ), photoZ)
+    cn.scale.setScalar(cameraScale)
+    cn.rotation.y = -0.53
     for (let i = 0; i < 3; i++) {
       let t = cos((i * 2 * PI) / 3 + 0.49),
         e = sin((i * 2 * PI) / 3 + 0.49)
-      ;(rod(cn, [t * 0.43, 0, e * 0.43], [t * 0.046, 1.13, e * 0.046], 0.035, We),
-        rod(cn, [t * 0.32, 0.32, e * 0.32], [t * 0.046, 1.13, e * 0.046], 0.043, oe))
+      // Each foot meets the actual slope of the sand, keeping the camera level.
+      const foot = vec(t * 0.43, 0, e * 0.43)
+        .applyEuler(cn.rotation)
+        .multiplyScalar(cameraScale)
+      const footY = (sandHeight(photoX + foot.x, photoZ + foot.z) - cn.position.y) / cameraScale
+      ;(rod(cn, [t * 0.43, footY - 0.018, e * 0.43], [t * 0.046, 1.13, e * 0.046], 0.035, We),
+        rod(cn, [t * 0.32, 0.32 + footY * 0.72, e * 0.32], [t * 0.046, 1.13, e * 0.046], 0.043, oe))
     }
     cylinder(cn, 0, 1.17, 0, 0.124, 0.103, 0.19, We)
     box(cn, 0, 1.48, 0, 0.82, 0.48, 0.29, "#222939", 0.035)
@@ -949,7 +978,7 @@ if (!document.body.classList.contains("no-3d")) {
       0.018,
       _i,
     )
-    Wi(cn, 0, 0.004, 0, 1.64, 0.93)
+
     var Sx = new ur({ vertexColors: !0, side: He })
     function mergeStaticMeshes(i, t = []) {
       i.updateWorldMatrix(!0, !0)
@@ -972,12 +1001,49 @@ if (!document.body.classList.contains("no-3d")) {
       s(i)
       for (let [r, o] of n) (addMesh(i, Bu(o), r), o.forEach((a) => a.dispose()))
     }
-    mergeStaticMeshes(island, landmarks)
+    const tools = {
+      island,
+      group: ve,
+      box,
+      cylinder,
+      rod,
+      tube,
+      pointLight: (color, distance) => new Bo(color, 0, distance, 1.6),
+      softSpot: Oc,
+      Sprite: bo,
+      SpriteMaterial: nr,
+      invalidate: () => {
+        dirty = true
+      },
+      lamp,
+      lettering: qu,
+      glow,
+      shadow: Wi,
+      merge: mergeStaticMeshes,
+      face: Fc,
+      random: randomBetween,
+      choose,
+      texture,
+      addMesh,
+      PlaneGeometry,
+      BasicMaterial,
+      // Unlike the original rock helper, keep the long axis of an ellipsoid aligned.
+      oval(parent, x, y, z, rx, ry, rz, color, level = 1) {
+        const mesh = rock(parent, x, y, z, rx, ry, rz, color, level)
+        mesh.rotation.y = 0
+        return mesh
+      },
+    }
+    const sounds = createMemorySounds()
+    const countryside = buildCountryside({ ...tools, sounds })
+    const cottage = buildCottage(childhoodHouse, tools)
+    const drawReplay = buildWorkshop(pitgunRoom, tools)
+    mergeStaticMeshes(island, [...landmarks, ...countryside.sets])
     mergeStaticMeshes(landmarks[5])
     mergeStaticMeshes(landmarks[6])
     mergeStaticMeshes(garage)
     mergeStaticMeshes(grid)
-    mergeStaticMeshes(lighthouse, [beacon])
+    mergeStaticMeshes(lighthouse, [beacon, childhoodHouse])
     mergeStaticMeshes(workshop)
     mergeStaticMeshes(chassis)
     wheels.forEach((i) => mergeStaticMeshes(i))
@@ -1038,56 +1104,6 @@ if (!document.body.classList.contains("no-3d")) {
       grid.add(light)
       return { path, light }
     })
-    // Illustrative race in the workshop window. Each driver stops on a different lap.
-    const replay = texture(512, 280, () => {})
-    const replayScreen = addMesh(
-      workshop,
-      new PlaneGeometry(2.19, 1.38),
-      new BasicMaterial({ map: replay }),
-      2.18,
-      0.84,
-      0.05,
-    )
-    replayScreen.castShadow = false
-    replayScreen.visible = false
-    function drawReplay(seconds) {
-      const ctx = replay.image.getContext("2d")
-      ctx.fillStyle = "#092936"
-      ctx.fillRect(0, 0, 512, 280)
-      const path = (lap) => [
-        256 + 187 * Math.cos(lap) + 21 * Math.sin(3 * lap),
-        140 + 89 * Math.sin(lap) + 22 * Math.cos(2 * lap),
-      ]
-      ctx.beginPath()
-      for (let step = 0; step <= 180; step++) ctx.lineTo(...path((step * Math.PI) / 90))
-      ctx.strokeStyle = "#516c7e"
-      ctx.lineWidth = 24
-      ctx.stroke()
-      ctx.strokeStyle = "#bed5d8"
-      ctx.setLineDash([9, 9])
-      ctx.lineWidth = 2
-      ctx.stroke()
-      ctx.setLineDash([])
-      const time = seconds % 7.5
-      for (const [lapDuration, stopLap, color] of [
-        [2.2, 1, "#fe864e"],
-        [2.25, 2, "#82f4d8"],
-      ]) {
-        const pitTime = Math.min(0.75, Math.max(0, time - stopLap * lapDuration))
-        const lap = ((time - pitTime) * 2 * Math.PI) / lapDuration
-        const [x, y] = path(lap)
-        ctx.fillStyle = color
-        ctx.beginPath()
-        ctx.arc(x, y, 15, 0, Math.PI * 2)
-        ctx.fill()
-        if (pitTime > 0 && pitTime < 0.75) {
-          ctx.font = "bold 32px monospace"
-          ctx.fillText("PIT", 218, 144)
-        }
-      }
-      replay.needsUpdate = true
-    }
-
     var controls = new OrbitControls(camera, canvas)
     controls.enableDamping = !0
     controls.dampingFactor = 0.1
@@ -1098,12 +1114,12 @@ if (!document.body.classList.contains("no-3d")) {
     controls.minZoom = 0.68
     controls.maxZoom = 3.1
     controls.autoRotateSpeed = 0.86
-    var zu = vec(0, 1.59, 0)
+    var zu = vec(0, 1.26, -1.45)
     function resize() {
       let i = innerWidth,
         t = innerHeight,
         e = i / t,
-        n = Math.max(i < 710 && e < 0.85 ? 22.15 : 24.12, 17.15 * e)
+        n = Math.max(i < 710 && e < 0.85 ? 22.6 : 24.12, 18.3 * e)
       ;(Object.assign(camera, { left: -n / 2, right: n / 2, top: n / e / 2, bottom: -n / e / 2 }),
         renderer.setPixelRatio(Math.min(devicePixelRatio, 2)),
         renderer.setSize(i, t, !1),
@@ -1114,7 +1130,7 @@ if (!document.body.classList.contains("no-3d")) {
         controls.update(0),
         (controls.enableDamping = !0),
         controls.target.copy(zu),
-        camera.position.copy(zu).add(vec(5.4, 15.3, 33)),
+        camera.position.copy(zu).add(vec(4.3, 19.8, 33)),
         (camera.zoom = 1),
         camera.updateProjectionMatrix(),
         controls.update())
@@ -1147,26 +1163,134 @@ if (!document.body.classList.contains("no-3d")) {
     select("#pause").onclick = () => {
       ;((animating = !animating), id(), animating || rotate(!1))
     }
-    var takingPhoto = !1
-    window.startPhoto = () => {
+    let takingPhoto = false,
+      initialView,
+      activeView
+    const views = {
+      // Target, minimum field of view in world units, camera offset.
+      farm: [[-0.81, 0.54, -8.24], 9.38, 5.82, [-1, 24, 33]],
+      house: [[-6.65, 2.66, -2.91], 2.02, 1.94, [11, 6, 33]],
+      garden: [[-6.85, 2.58, -0.4], 2.75, 2.55, [7, 9, 33]],
+      beach: [[-5.9, -0.02, 4.3], 7, 4.8, [3, 24, 33]],
+      garage: [[2.18, 1.48, -0.35], 4.45, 4.7, [3, 6, 33]],
+    }
+    const actions = select("#actions")
+    const objects = { tractor: "farm", cow: "farm", modem: "house", tv: "house" }
+    const roots = () => {
+      if (takingPhoto) endPhoto()
+      site.show(7)
+    }
+    function interact(key) {
+      if (key === "roots") return roots()
+      if (key === "tractor" || key === "cow") countryside.activate(key, time, animating)
+      else if (key === "modem" || key === "tv") {
+        cottage.play(key, time, animating)
+        sounds.play(key)
+      } else return
+      select("#framing").textContent = site.labels.captions[key]
+      dirty = true
+    }
+    function offerActions(name) {
+      actions.replaceChildren()
+      actions.hidden = name !== "farm" && name !== "house"
+      if (actions.hidden) return
+      for (const key of [...Object.keys(objects).filter((k) => objects[k] === name), "roots"]) {
+        const button = document.createElement("button")
+        button.dataset.action = key
+        button.textContent =
+          key === "roots" ? site.stops[7].name + " ↗" : site.labels.actions[key] + " ♪"
+        button.onclick = () => interact(key)
+        actions.append(button)
+      }
+    }
+    const picker = select("#views")
+    picker.setAttribute("aria-label", site.labels.views.title)
+    for (const name of Object.keys(views)) {
+      const button = document.createElement("button")
+      button.dataset.view = name
+      button.textContent = site.labels.views[name]
+      button.onclick = () => framePhoto(name)
+      picker.append(button)
+    }
+    function selectView(name) {
+      activeView = name
+      offerActions(name)
+      if (name || !takingPhoto) cottage.open(name === "house")
+      canvas.style.cursor = "grab"
+      petButton.hidden = name !== "garden"
+      const caption = select("#framing")
+      caption.classList.toggle("caption", !!name)
+      caption.textContent = name ? site.labels.captions[name] : site.labels.framing
+      for (const button of picker.children)
+        button.setAttribute("aria-pressed", button.dataset.view === name)
+    }
+    function framePhoto(name) {
+      if (name !== activeView) sounds.stop()
+      const [target, width, height, offset] = views[name]
+      selectView(name)
+      // Flush any remaining drag before changing the camera.
+      controls.enableDamping = false
+      controls.update(0)
+      controls.enableDamping = true
+      controls.target.set(...target)
+      camera.position.copy(controls.target).add(vec(...offset))
+      camera.zoom = Math.min(
+        controls.maxZoom,
+        (camera.right - camera.left) / width,
+        (camera.top - camera.bottom) / height,
+      )
+      camera.updateProjectionMatrix()
+      controls.update(0)
+      dirty = true
+    }
+    controls.addEventListener("start", () => {
+      if (activeView && !objectPointer) selectView()
+    })
+    addEventListener("resize", () => {
+      if (activeView) framePhoto(activeView)
+    })
+    window.startPhoto = (name) => {
       site.camera.restore(true)
-      ;(select("dialog").close(),
-        rotate(!1),
-        (takingPhoto = !0),
-        document.body.classList.add("shooting"),
-        (select("#finder").hidden = !1),
-        select("#save").focus())
+      select("dialog").close()
+      rotate(false)
+      initialView = {
+        position: camera.position.clone(),
+        target: controls.target.clone(),
+        zoom: camera.zoom,
+        maxZoom: controls.maxZoom,
+      }
+      controls.maxZoom = 12
+      takingPhoto = true
+      document.body.classList.add("shooting")
+      select("#finder").hidden = false
+      if (name) {
+        framePhoto(objects[name] || name)
+        if (objects[name]) interact(name)
+      } else selectView()
+      select("#save").focus()
     }
-    function sd() {
-      takingPhoto &&
-        ((takingPhoto = !1),
-        document.body.classList.remove("shooting"),
-        (select("#finder").hidden = !0),
-        select(".exp").focus())
+    function endPhoto() {
+      if (!takingPhoto) return
+      takingPhoto = false
+      sounds.stop()
+      selectView()
+      document.body.classList.remove("shooting")
+      select("#finder").hidden = true
+      controls.enableDamping = false
+      controls.update(0)
+      controls.enableDamping = true
+      controls.maxZoom = initialView.maxZoom
+      controls.target.copy(initialView.target)
+      camera.position.copy(initialView.position)
+      camera.zoom = initialView.zoom
+      camera.updateProjectionMatrix()
+      controls.update(0)
+      dirty = true
+      select(".exp").focus()
     }
-    select("#exit").onclick = sd
+    select("#exit").onclick = endPhoto
     addEventListener("keydown", (i) => {
-      i.key === "Escape" && sd()
+      if (i.key === "Escape") endPhoto()
     })
     select("#save").onclick = () => {
       let i = document.createElement("canvas"),
@@ -1221,15 +1345,22 @@ if (!document.body.classList.contains("no-3d")) {
     }
     var ku = new ko()
     function pickLandmark(i) {
+      // Picking can precede the first render after leaving a close-up.
+      camera.updateMatrixWorld()
       ku.setFromCamera(
         { x: (2 * i.clientX) / innerWidth - 1, y: 1 - (2 * i.clientY) / innerHeight },
         camera,
       )
+      function visible(object) {
+        for (let node = object; node; node = node.parent) if (!node.visible) return false
+        return true
+      }
       let e = ku
         .intersectObject(island, !0)
         .find(
           (n) =>
             n.object.isMesh &&
+            visible(n.object) &&
             !n.object.material.transparent &&
             (!n.object.material.clippingPlanes ||
               (car.visible && As.every((s) => s.distanceToPoint(n.point) >= 0))),
@@ -1237,14 +1368,60 @@ if (!document.body.classList.contains("no-3d")) {
       for (; e && e.userData.stop === void 0; ) e = e.parent
       return e?.userData.stop
     }
+    // In close-up mode reserve clicks on props, keeping the rest of the canvas free to orbit.
+    const petButton = select("#pet")
+    petButton.textContent = "♡ " + site.labels.pet + " ♪"
+    let objectPointer = null
+    let lastPet = -Infinity
+    function petDog() {
+      if (!takingPhoto || performance.now() - lastPet < 750) return
+      lastPet = performance.now()
+      countryside.pet()
+      dirty = true
+    }
+    petButton.onclick = petDog
+    canvas.addEventListener(
+      "pointerdown",
+      (event) => {
+        if (!takingPhoto || !event.isPrimary || event.button !== 0) return
+        const hit = pickLandmark(event)
+        if (hit !== "dog" && !objects[hit] && hit !== "roots") return
+        event.stopImmediatePropagation()
+        objectPointer = { id: event.pointerId, hit, x: event.clientX, y: event.clientY }
+        canvas.setPointerCapture(event.pointerId)
+        if (hit === "dog" && event.pointerType === "mouse") petDog()
+      },
+      true,
+    )
+    canvas.addEventListener(
+      "pointerup",
+      (event) => {
+        if (event.pointerId !== objectPointer?.id) return
+        event.stopImmediatePropagation()
+        const { hit, x, y } = objectPointer
+        objectPointer = null
+        if (!takingPhoto) return
+        if (hit === "dog") {
+          if (event.pointerType !== "mouse") petDog()
+        } else if (Math.hypot(event.clientX - x, event.clientY - y) < 8) interact(hit)
+      },
+      true,
+    )
+    canvas.addEventListener("lostpointercapture", (event) => {
+      if (event.pointerId === objectPointer?.id) objectPointer = null
+    })
     var gr = null
     canvas.onpointerdown = (i) => {
       gr = i.isPrimary ? [i.clientX, i.clientY] : null
     }
     canvas.onpointermove = (i) => {
-      i.buttons ||
-        (canvas.style.cursor =
-          !takingPhoto && !site.camera.busy && pickLandmark(i) !== void 0 ? "pointer" : "grab")
+      if (i.buttons || site.camera.busy) return
+      const hit = pickLandmark(i)
+      canvas.style.cursor = (
+        takingPhoto ? hit === "dog" || hit === "roots" || objects[hit] : hit !== undefined
+      )
+        ? "pointer"
+        : "grab"
     }
     canvas.onpointerup = (i) => {
       if (
@@ -1254,40 +1431,54 @@ if (!document.body.classList.contains("no-3d")) {
         Math.hypot(i.clientX - gr[0], i.clientY - gr[1]) < 5
       ) {
         let t = pickLandmark(i)
-        t !== void 0 && site.show(t)
+        if (t === "roots") roots()
+        else if (typeof t === "string") window.startPhoto(t === "dog" ? "garden" : t)
+        else if (t !== undefined) site.show(t)
       }
       gr = null
     }
-    var bx = [...document.querySelectorAll(".pin")],
-      Ex = [
-        vec(0, -0.04, 3.86),
-        vec(-2.12, 2.84, 0),
-        vec(2.23, 3.75, -0.82),
-        vec(8.46, 6.08, -0.5),
-        vec(-8.34, 5.03, -0.14),
-        vec(-5.46, 2.7, 0.02),
-        vec(4.63, 2.38, -0.12),
-      ]
+    // A menu entry can have a camera view without a pin (e.g. Guilers).
+    // Bind each marker once, never index into a parallel list during rendering.
+    const anchors = new Map([
+      ["renault", vec(0, -0.04, 3.86)],
+      ["alpine", vec(-2.12, 2.84, 0)],
+      ["pitgun", vec(2.23, 3.75, -0.82)],
+      ["rte", vec(8.46, 6.08, -0.5)],
+      ["cv", vec(-8.34, 5.03, -0.14)],
+      ["formation", vec(-5.46, 2.7, 0.02)],
+      ["photo", vec(photoX, 1.61, photoZ)],
+    ])
+    const markers = []
+    select("#scene").querySelectorAll(".pin").forEach((pin, index) => {
+      // Older cached UI scripts created unlabelled pins for all menu entries.
+      const id = pin.dataset.anchor ?? site.ids[index]
+      const position = anchors.get(id)
+      if (!position) {
+        pin.hidden = true
+        return
+      }
+      markers.push({ pin, id, position })
+    })
+    const projected = new Vector3()
     function projectPins() {
-      let i = []
-      bx.forEach((t, e) => {
-        let n = Ex[e].clone().project(camera),
-          s = ((1 + n.x) * innerWidth) / 2 + (e === 6 && innerWidth < 380 ? 10 : 0),
-          r = ((1 - n.y) * innerHeight) / 2
-        ;((t.hidden =
+      const visible = []
+      for (const { pin, id, position } of markers) {
+        projected.copy(position).project(camera)
+        const x = ((1 + projected.x) * innerWidth) / 2 + (id === "photo" && innerWidth < 380 ? 10 : 0)
+        const y = ((1 - projected.y) * innerHeight) / 2
+        pin.hidden =
           !pinsShown ||
-          s < 19 ||
-          s > innerWidth - 19 ||
-          r < 81 ||
-          r > innerHeight - 95 ||
-          i.some(([o, a]) => Math.hypot(s - o, r - a) < 42)),
-          t.hidden ||
-            ((t.style.transform =
-              "translate3d(" + Math.round(s - 22) + "px," + Math.round(r - 22) + "px,0)"),
-            i.push([s, r])))
-      })
+          x < 19 || x > innerWidth - 19 ||
+          y < 81 || y > innerHeight - 95 ||
+          visible.some(([px, py]) => Math.hypot(x - px, y - py) < 42)
+        if (pin.hidden) continue
+        pin.style.transform = `translate3d(${Math.round(x - 22)}px,${Math.round(y - 22)}px,0)`
+        visible.push([x, y])
+      }
     }
     function animateScene(i, carTime) {
+      countryside.animate(i, night)
+      cottage.animate(i)
       let { x: t, z: e, yaw: n, visible: s } = carPose(carTime)
       ;((car.visible = s),
         car.position.set(t, 0.028, e),
@@ -1314,8 +1505,8 @@ if (!document.body.classList.contains("no-3d")) {
           let l = i * 0.32 + a * 0.38
           ;(r.position.set(
             5 * sin(l) - 0.5,
-            5.73 + 0.48 * sin(2 * l) + a * 0.37,
-            -1.26 + 2 * cos(l) + a * 0.5,
+            6.83 + countryside.flight(a) + 0.48 * sin(2 * l) + a * 0.37,
+            -4.56 + 2 * cos(l) + a * 0.5,
           ),
             (r.rotation.y = Math.atan2(2 * sin(l), 5 * cos(l))),
             o.forEach((c, h) => (c.rotation.x = (h ? 1 : -1) * (0.32 * sin(i * 4.5 + a) + 0.16))))
@@ -1325,6 +1516,7 @@ if (!document.body.classList.contains("no-3d")) {
     var night = Number(document.documentElement.classList.contains("dark")),
       Vu = -1
     function updateLighting(i) {
+      countryside.updateNight(i)
       ;($o.color.set(16775935).lerp(new Color(8560627), i),
         $o.groundColor.set(15188401).lerp(new Color(6703223), i),
         ($o.intensity = 1.92 - 0.73 * i),
@@ -1363,13 +1555,13 @@ if (!document.body.classList.contains("no-3d")) {
       if (changed) {
         previousIndex = index
         if (index === 0 && animating) boost = 2
-        replayScreen.visible = index === 2
         dirty = true
       }
+      const reading = select("dialog").open
       const running =
         animating &&
         !site.tour.paused &&
-        (!select("dialog").open || (index !== undefined && !(index === 4 && innerWidth <= 575)))
+        (!reading || (index !== undefined && !(index === 4 && innerWidth <= 575)))
       if (running) {
         time += dt
         boost = Math.max(0, boost - dt)
@@ -1383,16 +1575,17 @@ if (!document.body.classList.contains("no-3d")) {
           path.getPointAt(phase, light.position)
           light.material.opacity = (index === 3 ? 1 : 0.58) * Math.min(1, phase * 10, (1 - phase) * 10)
         })
-        if (replayScreen.visible) drawReplay(time)
+        drawReplay(time)
       }
       if (site.camera.update(now)) dirty = true
-      if (!site.camera.busy && !select("dialog").open) controls.update(dt)
+      if (!site.camera.busy && !reading) controls.update(dt)
       if (dirty) {
         camera.updateMatrixWorld()
         projectPins()
         renderer.render(scene, camera)
         dirty = false
       }
+      sounds.update(car, td[0].g, camera, running, night, activeView, reading || site.tour.paused)
       if (!document.body.classList.contains("no-3d")) requestAnimationFrame(renderFrame)
     }
     requestAnimationFrame(renderFrame)

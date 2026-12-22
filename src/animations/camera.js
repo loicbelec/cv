@@ -3,11 +3,12 @@ function createCameraDirector(camera, controls, car, rotate, canMove) {
   const locations = [
     [0, 0.58, 1.9, 15.8, 5],
     [-2.18, 1.14, -0.85, 7, 4.6],
-    [2.18, 1.53, -0.96, 6, 5.1],
+    [2.18, 1.48, -0.5, 5.4, 4.7],
     [6.75, 3.9, -2, 9, 8.5],
     [-8, 4.6, -0.5, 6.8, 7.5],
     [-5.46, 1.3, 0, 5.2, 4.2],
-    [4.63, 1.05, 0, 5, 4],
+    [-4.77, 0.23, 4.08, 5.6, 4],
+    [-0.81, 0.54, -8.24, 9.38, 5.82],
   ]
   const reduced = matchMedia("(prefers-reduced-motion: reduce)")
   let saved = null,
@@ -32,7 +33,13 @@ function createCameraDirector(camera, controls, car, rotate, canMove) {
     )
     return {
       target: camera.position.clone().set(x, y, z),
-      offset: camera.position.clone().set(index === 3 ? 13 : 4, index === 1 || index === 2 ? 8 : 12, 33),
+      offset: camera.position
+        .clone()
+        .set(
+          index === 7 ? -1 : index === 3 ? 13 : 4,
+          index === 7 ? 24 : index === 6 ? 19 : index === 1 || index === 2 ? 8 : 12,
+          33,
+        ),
       zoom: Math.max(0.75, Math.min(4.5, zoom)),
       x: (innerWidth - w) / 2,
       y: (innerHeight - h) / 2,

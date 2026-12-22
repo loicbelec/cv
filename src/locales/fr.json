@@ -12,6 +12,7 @@
     "close": "Fermer",
     "orbit": "Rotation automatique",
     "pins": "Afficher les repères",
+    "ambience": "Ambiance sonore",
     "pause": "Suspendre les animations",
     "resume": "Relancer les animations",
     "home": "Recentrer la vue",
@@ -27,7 +28,7 @@
     "framing": "Glisse pour cadrer, zoome pour choisir ton sujet.",
     "shortAuto": "Auto",
     "job": "Lead Data Architect · RTE",
-    "beyond": "Formation et photographie",
+    "beyond": "Autour du parcours",
     "schools": [
       [
         "Université Tongji · Shanghai",
@@ -59,7 +60,33 @@
       "Avec Pitgun, je rejoue une course en changeant une décision, comme le tour d’un arrêt au stand.",
       "Chez RTE, je conçois une architecture de données commune aux métiers du réseau électrique et au calcul scientifique.",
       "Retrouvez mes expériences et ma formation dans mon CV, disponible en trois langues."
-    ]
+    ],
+    "pet": "Caresser Minnie",
+    "captions": {
+      "farm": "À Guilers, mon père et son frère travaillaient ensemble en GAEC.",
+      "garden": "Minnie, le bichon frisé de mes parents.",
+      "beach": "Une crique bretonne au bord du circuit.",
+      "garage": "L’atelier des débuts de Pitgun. À l’écran, le circuit de Spa.",
+      "house": "À la maison, entre le premier ordinateur et les Grands Prix du dimanche.",
+      "tractor": "Vers quatorze ans, j’ai commencé à conduire les tracteurs.",
+      "cow": "Enfant, je nourrissais les veaux avec le lait de la traite.",
+      "modem": "Mon premier ordinateur, une connexion à 56 kbit/s et mes débuts en PHP et en Java.",
+      "tv": "Avec mon frère, on regardait courir Michael Schumacher le dimanche en famille."
+    },
+    "views": {
+      "title": "Cadrages",
+      "farm": "Ferme",
+      "garden": "Minnie",
+      "beach": "Plage",
+      "garage": "Pitgun",
+      "house": "Maison"
+    },
+    "actions": {
+      "tractor": "Tracteur",
+      "cow": "Vache",
+      "modem": "Modem 56k",
+      "tv": "Télévision"
+    }
   },
   "stops": [
     {
@@ -132,6 +159,31 @@
       "title": "Paysages et voyages",
       "description": "En voyage, j’aime photographier les paysages. En janvier 2013, j’ai exposé place Saint-Sulpice à Paris dans le cadre du Prix de la Photographie des Maisons du Voyage 2012.",
       "roles": []
+    },
+    {
+      "name": "Mes racines",
+      "sub": "Guilers, près de Brest",
+      "place": "Guilers",
+      "title": "De Guilers à la Formule 1",
+      "description": "J’ai grandi à la ferme, à Guilers, près de Brest. Mon père et son frère y travaillaient ensemble, en GAEC.",
+      "roles": [],
+      "chapters": [
+        [
+          "Avant les monoplaces, les tracteurs",
+          "Dès mon plus jeune âge, j’aidais à traire les vaches, je donnais leur lait aux veaux et je nettoyais l’étable. Vers quatorze ans, j’ai commencé à conduire les tracteurs. Mes parents m’ont transmis le sens de l’effort et le courage d’un paysan breton.",
+          "Explorer le pré"
+        ],
+        [
+          "Une connexion à 56 kbit/s",
+          "Mes parents m’ont offert un ordinateur avec une connexion à Internet à 56 kbit/s. C’est là que tout a commencé. J’ai écrit mes premières lignes de code en PHP et en Java.",
+          "Retrouver le modem"
+        ],
+        [
+          "Les dimanches de Grand Prix",
+          "Le dimanche, on déjeunait en famille, avec mes grands-parents et mon oncle. Avec mon frère, on regardait courir Michael Schumacher à la télévision. C’est là qu’est née ma passion pour la Formule 1. Des années plus tard, je travaillais de l’autre côté de l’écran.",
+          "Allumer la télévision"
+        ]
+      ]
     }
   ],
   "roles": [

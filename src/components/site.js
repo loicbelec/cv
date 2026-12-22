@@ -30,7 +30,7 @@ const site = (() => {
   language.value = route || prefs.read("language", supported)
   const code = language.value === "auto" ? browserLanguage() : language.value
   const { labels, roles, stops } = JSON.parse($("#translations").textContent)[code]
-  const ids = ["renault", "alpine", "pitgun", "rte", "cv", "formation", "photo"]
+  const ids = ["renault", "alpine", "pitgun", "rte", "cv", "formation", "photo", "guilers"]
   const scheme = matchMedia("(prefers-color-scheme: dark)")
   let mode = prefs.read("theme", ["day", "night"])
   function setMode(value) {
@@ -72,7 +72,8 @@ const site = (() => {
   $("#save").textContent = labels.capture
   $("#exit").textContent = labels.exit
   $("#framing").textContent = labels.framing
-  $("nav a").textContent = code === "zh" ? "领英 ↗" : "LinkedIn ↗"
+  const network = $("nav a[target]")
+  network.textContent = code === "zh" ? "领英 ↗" : "LinkedIn ↗"
   $(".exp").textContent = labels.exp
   $("nav .solid").textContent = labels.cv
   $(".hint").textContent = labels.hint
@@ -80,7 +81,7 @@ const site = (() => {
   $("canvas").setAttribute("aria-label", labels.scene + " · " + labels.hint)
   $(".close").setAttribute("aria-label", labels.close)
   for (const key of ["day", "night"]) $("[data-mode=" + key + "]").lastChild.textContent = labels[key]
-  for (const key of ["orbit", "pins", "pause", "home", "follow"]) {
+  for (const key of ["orbit", "pins", "pause", "ambience", "home", "follow"]) {
     const button = key === "follow" ? $("[data-mode=auto]") : $("#" + key)
     button.title = labels[key]
     button.setAttribute("aria-label", button.title)
@@ -88,14 +89,17 @@ const site = (() => {
   const api = { labels, stops, ids, active: -1, show, menu, openLink, disableScene }
   const rows = []
   stops.forEach(({ name, sub, place }, i) => {
-    const id = i === 4 ? (code === "zh" ? "简历" : "CV") : "0" + (i > 4 ? i : i + 1)
-    const pin = document.createElement("button")
-    pin.className = "pin"
-    pin.hidden = true
-    pin.setAttribute("aria-label", place + " · " + name)
-    pin.innerHTML = '<span class="dot">' + id + '</span><span class="tip">' + name + "</span>"
-    pin.onclick = () => show(i)
-    $("#scene").append(pin)
+    const id = i === 7 ? "✳" : i === 4 ? (code === "zh" ? "简历" : "CV") : "0" + (i > 4 ? i : i + 1)
+    if (ids[i] !== "guilers") {
+      const pin = document.createElement("button")
+      pin.className = "pin"
+      pin.dataset.anchor = ids[i]
+      pin.hidden = true
+      pin.setAttribute("aria-label", place + " · " + name)
+      pin.innerHTML = '<span class="dot">' + id + '</span><span class="tip">' + name + "</span>"
+      pin.onclick = () => show(i)
+      $("#scene").append(pin)
+    }
     if (i === 4) return
     const row = document.createElement("button")
     row.className = "item"
@@ -111,7 +115,8 @@ const site = (() => {
     rows[i] = row
   })
   const contact = '<a href="mailto:network@loicbelec.com">' + labels.email + " ↗</a>"
-  const linkedin = $("nav a").outerHTML
+  const linkedin = network.outerHTML
+  const languages = $(".cv-languages")
   const project =
     '<a href="https://pitgun.com/" target="_blank" rel="noopener">' + labels.project + " ↗</a>"
   const download =
@@ -135,11 +140,15 @@ const site = (() => {
     else api.camera?.restore()
   }
   function show(i, fromURL = false) {
-    const { name, place, title, description, roles: indices } = stops[i]
     if (!fromURL && location.hash !== "#" + ids[i]) {
       const method = ids.includes(location.hash.slice(1)) ? "replaceState" : "pushState"
       history[method](null, "", "#" + ids[i])
     }
+    render(i)
+    present(i)
+  }
+  function render(i) {
+    const { name, place, title, description, roles: indices } = stops[i]
     $("#where").textContent = place + " / " + (i === 4 ? labels.title : name)
     const education =
       '<div class="extra"><small>' +
@@ -158,7 +167,7 @@ const site = (() => {
         )
         .join("") +
       "</div></div>"
-    const next = [1, 2, 3, 5, 0, 6, 0][i]
+    const next = [1, 2, 3, 5, 0, 6, 0, 0][i]
     const links = i === 4 ? '<div class="contact">' + download + contact + linkedin + "</div>" : ""
     const tools =
       i === 4
@@ -169,6 +178,17 @@ const site = (() => {
     if (i === 5)
       extra = education + "<p>" + labels.research + '</p><p class="award">' + labels.scholarship + "</p>"
     if (i === 2) extra = '<div class="project">' + project + "</div>"
+    if (i === 7) {
+      extra = stops[i].chapters
+        .map(([heading, text, link], index) => {
+          const scene = ["farm", "modem", "tv"][index]
+          const action = window.startPhoto
+            ? `<button class="memory-link" data-memory="${scene}">${link} ↗</button>`
+            : ""
+          return `<section><h3>${heading}</h3><p>${text}</p>${action}</section>`
+        })
+        .join("")
+    }
     if (i === 6 && window.startPhoto) extra = '<button class="solid shoot">' + labels.open + "</button>"
     article.innerHTML =
       '<h2 id="heading">' +
@@ -200,7 +220,7 @@ const site = (() => {
       '<div class="tools">' +
       tools +
       "</div>"
-    present(i)
+    if (i === 4) article.append(languages)
   }
   function menu() {
     $("#where").textContent = labels.exp
@@ -215,11 +235,15 @@ const site = (() => {
     const more = document.createElement("h3")
     more.className = "kicker"
     more.textContent = labels.beyond
-    $("#list").append(...rows.slice(0, 4), more, ...rows.slice(5))
+    $("#list").append(...rows.slice(0, 4), more, rows[7], ...rows.slice(5, 7))
     present(-1)
   }
   $(".exp").onclick = menu
-  $("nav .solid").onclick = () => show(4)
+  $("nav .solid").onclick = (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    show(4)
+  }
   $(".close").onclick = () => panel.close()
   panel.onclick = (e) => {
     if (e.target === panel) {
@@ -230,6 +254,7 @@ const site = (() => {
     if (!target) return
     if (target.dataset.stop !== undefined) show(+target.dataset.stop)
     if (target.id === "print") window.print()
+    if (target.dataset.memory) window.startPhoto?.(target.dataset.memory)
     if (target.matches(".shoot")) window.startPhoto?.()
   }
   panel.addEventListener("close", () => {
@@ -270,7 +295,7 @@ const site = (() => {
     document.body.classList.add("no-3d")
     $("#notice").hidden = false
     window.startPhoto = undefined
-    $(".shoot")?.remove()
+    document.querySelectorAll(".shoot,.memory-link").forEach((b) => b.remove())
     panel.classList.remove("detail")
   }
   for (let j = 0; j < 155; j++) {
@@ -281,7 +306,9 @@ const site = (() => {
     $("#sky").append(star)
   }
   root.classList.add("interactive")
-  $("#cv").hidden = true
+  // Keep the localized CV in the document before the first click, even with JavaScript.
+  render(4)
+  $("#cv").replaceChildren(panel)
   $(".wrap").hidden = false
   const canvas = $("canvas")
   canvas.addEventListener("webglcontextlost", disableScene)
